@@ -60,12 +60,34 @@ nav{
  border-bottom:1px solid var(--line);
 }
 .logo{
- font:800 25px 'Space Grotesk';letter-spacing:-1px;
+ display:flex;align-items:center;gap:11px;
+ flex-shrink:0;color:var(--white);
 }
-.logo span{color:var(--violet)}
-.logo small{
- display:block;font:600 9px 'DM Sans';
- letter-spacing:4px;color:#bda9ce;
+.logo-mark{
+ width:56px;height:56px;flex-shrink:0;
+ overflow:hidden;border-radius:50%;
+ border:1px solid #43dcff88;
+ box-shadow:0 0 14px #00cfff55,0 0 28px #962cff33;
+ animation:logoGlow 3.2s ease-in-out infinite;
+ transition:transform .35s ease,border-color .35s ease;
+}
+.logo-mark img{
+ display:block;width:100%;height:100%;
+ object-fit:cover;transition:transform .5s ease;
+}
+.logo-name{
+ color:#f8f3ff;font:700 19px/1 'Space Grotesk',sans-serif;
+ letter-spacing:-.4px;white-space:nowrap;
+ text-shadow:0 0 16px #a84cff44;
+}
+.logo:hover .logo-mark{
+ transform:translateY(-2px) scale(1.05);
+ border-color:#ff9b50;
+}
+.logo:hover .logo-mark img{transform:scale(1.08)}
+@keyframes logoGlow{
+ 0%,100%{box-shadow:0 0 12px #00cfff44,0 0 22px #962cff22}
+ 50%{box-shadow:0 0 19px #00cfff99,0 0 34px #ff702e55}
 }
 .nav-links{display:flex;gap:28px;font-size:13px;color:#d7c9e4}
 .nav-links a:hover{color:var(--violet)}
@@ -81,8 +103,8 @@ nav{
 }
 .menu{display:none;background:none;color:white;border:0;font-size:26px}
 
-/* HERO */
 
+/* HERO */
 .hero{
  min-height:100vh;padding:145px 7% 80px;
  display:grid;grid-template-columns:1fr 1fr;
@@ -129,7 +151,6 @@ nav{
 .stat small{font-size:10px;color:var(--muted);letter-spacing:1px}
 
 /* 3D EDITOR */
-
 .hero-visual{
  min-height:480px;display:grid;place-items:center;
  position:relative;perspective:1100px;
@@ -196,7 +217,6 @@ nav{
 @keyframes tagFloat{50%{translate:0 -14px}}
 
 /* SECTIONS */
-
 section{padding:100px 7%}
 .section-title{margin-bottom:42px}
 .section-title small{
@@ -214,7 +234,6 @@ section{padding:100px 7%}
 .purple-text{color:var(--violet)}
 
 /* ABOUT */
-
 .about{
  display:grid;grid-template-columns:1fr 1fr;
  align-items:center;gap:50px;
@@ -243,7 +262,6 @@ section{padding:100px 7%}
 .point small{color:var(--muted);font-size:11px}
 
 /* SERVICES */
-
 .services{
  background:linear-gradient(180deg,#160b25,#10081b,#160b25);
 }
@@ -270,41 +288,72 @@ section{padding:100px 7%}
 .service p{color:var(--muted);font-size:12px;line-height:1.8}
 
 /* PORTFOLIO */
-
 .portfolio-grid{
  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+ perspective:1200px;
 }
 .project{
  position:relative;height:290px;border-radius:18px;
  overflow:hidden;border:1px solid #ffffff25;
  background:#1b1028;
+ transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease;
 }
-.project img{
+.project:hover{
+ transform:translateY(-8px);
+ border-color:#d69aff;
+ box-shadow:0 22px 55px #8c24d655;
+}
+.project--car,.project--bike{transform-style:preserve-3d}
+.project--car:hover,.project--bike:hover{
+ transform:translateY(-8px) rotateX(1.5deg) rotateY(-1deg) scale(1.01);
+}
+.project-preview{
+ position:absolute;inset:0;z-index:1;
  width:100%;height:100%;object-fit:cover;
- transition:.7s;
+ background:#10081b;
+ transform:scale(1.02);
+ transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease;
 }
-.project:hover img{transform:scale(1.09)}
+.project:hover .project-preview{
+ transform:scale(1.1);
+ filter:saturate(1.2) contrast(1.06);
+}
+.project--nature .project-preview{filter:saturate(1.2) contrast(1.04)}
+.project--car .project-preview{filter:saturate(1.15) contrast(1.1)}
+.project--bike .project-preview{filter:saturate(1.3) contrast(1.08)}
+.project:before{
+ content:"";position:absolute;inset:0;z-index:2;
+ pointer-events:none;opacity:.5;
+ background:linear-gradient(115deg,transparent 30%,#ffffff25 48%,#c27aff55 52%,transparent 70%);
+ background-size:240% 100%;
+ animation:projectLightSweep 5s ease-in-out infinite;
+}
 .project:after{
- content:"";position:absolute;inset:0;
+ content:"";position:absolute;inset:0;z-index:3;
+ pointer-events:none;
  background:linear-gradient(transparent,#0b0515eF);
 }
+@keyframes projectLightSweep{
+ 0%,15%{background-position:150% 0}
+ 70%,100%{background-position:-150% 0}
+}
 .project-info{
- position:absolute;bottom:20px;left:22px;z-index:2;
+ position:absolute;bottom:20px;left:22px;z-index:4;
+ pointer-events:none;
 }
-.project-info small{color:#ddaaff;letter-spacing:2px;font-size:10px}
+.project-info small{
+ display:inline-block;padding:7px 10px;
+ color:#e7c7ff;letter-spacing:1.6px;font-size:9px;
+ background:#180b2bc9;border:1px solid #d6a0ff55;
+ border-radius:20px;backdrop-filter:blur(8px);
+}
 .project-info h3{font:600 22px 'Space Grotesk';margin-top:5px}
-.play{
- position:absolute;top:50%;left:50%;
- transform:translate(-50%,-50%);z-index:3;
- width:54px;height:54px;border-radius:50%;
- display:grid;place-items:center;
- background:#a63df0cc;border:1px solid white;
- transition:.3s;
+.portfolio-note{
+ margin-top:20px;color:var(--muted);
+ font-size:11px;line-height:1.7;text-align:center;
 }
-.project:hover .play{transform:translate(-50%,-50%) scale(1.18)}
 
 /* VIDEO SHOWCASE */
-
 .video-section{
  background:linear-gradient(180deg,#10081b,#1b0d2a);
 }
@@ -321,7 +370,6 @@ section{padding:100px 7%}
 .video-card p{padding:0 18px 18px;color:var(--muted);font-size:12px}
 
 /* PROCESS */
-
 .process{
  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
@@ -334,7 +382,6 @@ section{padding:100px 7%}
 .step p{font-size:12px;color:var(--muted);line-height:1.8}
 
 /* TESTIMONIAL */
-
 .testimonial{
  padding:35px;border:1px solid #b16bdf55;
  border-radius:20px;background:linear-gradient(120deg,#27133d,#160b23);
@@ -345,7 +392,6 @@ section{padding:100px 7%}
 .testimonial small{display:block;margin-top:20px;color:var(--violet)}
 
 /* CONTACT */
-
 .contact-box{
  padding:50px;border-radius:24px;
  border:1px solid #c27aff66;
@@ -376,7 +422,6 @@ footer{
 }
 
 /* REVEAL */
-
 .reveal{
  opacity:0;transform:translateY(40px);
  transition:opacity .8s ease,transform .8s ease;
@@ -387,7 +432,6 @@ footer{
 .delay3{transition-delay:.3s}
 
 /* RESPONSIVE */
-
 @media(max-width:850px){
  .hero,.about{grid-template-columns:1fr}
  .service-grid{grid-template-columns:1fr 1fr}
@@ -430,6 +474,111 @@ footer{
   scroll-behavior:auto!important;
  }
 }
+
+/* FX STUDIO VIDEO GALLERY */
+.video-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;
+}
+.video-card {
+  background:linear-gradient(145deg,#29143e,#11091d);
+  border:1px solid #a94aff44;
+  border-radius:20px;
+  overflow:hidden;
+  transition:.45s ease;
+  transform-style:preserve-3d;
+}
+.video-card:hover {
+  transform:translateY(-9px) scale(1.015);
+  border-color:#d69aff;
+  box-shadow:0 20px 55px #8c24d655;
+}
+.video-frame {
+  width:100%;
+  aspect-ratio:16/9;
+  background:#08040e;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+}
+.video-frame iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  position:relative;
+  z-index:0;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease;
+}
+.video-frame::before,
+.video-frame::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+}
+.video-frame::before {
+  background:linear-gradient(115deg,transparent 28%,#ffffff20 48%,#d89aff50 52%,transparent 72%);
+  background-size:250% 100%;
+  animation:videoLightSweep 6s ease-in-out infinite;
+}
+.video-frame::after {
+  inset:-1px;
+  border:1px solid #d69aff55;
+  box-shadow:inset 0 0 35px #a43cff24;
+  opacity:.65;
+  animation:videoFramePulse 3.5s ease-in-out infinite;
+}
+@keyframes videoLightSweep {
+  0%,15%{background-position:150% 0}
+  65%,100%{background-position:-150% 0}
+}
+@keyframes videoFramePulse {
+  0%,100%{opacity:.35;box-shadow:inset 0 0 18px #a43cff18}
+  50%{opacity:.9;box-shadow:inset 0 0 42px #a43cff45}
+}
+.video-card:hover .video-frame iframe,
+.video-card:focus-within .video-frame iframe {
+  transform:scale(1.055);
+  filter:saturate(1.15) contrast(1.04);
+}
+.video-card:hover .video-frame::before,
+.video-card:focus-within .video-frame::before {
+  animation-duration:2.4s;
+}
+.video-details {
+  padding:20px;
+}
+.video-details small {
+  color:#d39aff;
+  letter-spacing:2px;
+  font-size:10px;
+}
+.video-details h3 {
+  font:600 20px 'Space Grotesk';
+  margin:9px 0;
+}
+.video-details p {
+  font-size:12px;
+  color:#b8a8c9;
+  line-height:1.7;
+}
+@media(max-width:600px) {
+  .video-grid {
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+}
+.video-watch-link{
+  display:block;
+  padding:10px 18px 0;
+  color:#d39aff;
+  font-size:11px;
+  letter-spacing:.2px;
+}
+.video-watch-link:hover{color:#fff;text-decoration:underline}
 </style>
 </head>
 
@@ -439,8 +588,11 @@ footer{
 <div id="particles"></div>
 
 <nav>
- <a href="#home" class="logo">FX <span>STUDIO</span>
-  <small>EDIT · CREATE · INSPIRE</small>
+ <a href="#home" class="logo">
+  <span class="logo-mark">
+   <img src="fx-logo.webp" alt="">
+  </span>
+  <span class="logo-name">Fx Studio Tamil</span>
  </a>
  <div class="nav-links" id="navLinks">
   <a href="#home">Home</a>
@@ -449,12 +601,11 @@ footer{
   <a href="#portfolio">Portfolio</a>
   <a href="#contact">Contact</a>
  </div>
- <a class="nav-btn" href="#contact">Let's Talk ↗</a>
+ <a class="nav-btn" href="https://wa.me/916374201321?text=Hello%20FX%20Studio%2C%20I%27m%20interested%20in%20your%20video%20editing%20services." target="_blank" rel="noopener">Let's Talk ↗</a>
  <button class="menu" id="menu">☰</button>
 </nav>
 
 <!-- HERO -->
-
 <section class="hero" id="home">
  <div class="reveal">
   <div class="eyebrow"><i></i> CREATIVE VIDEO EDITING STUDIO</div>
@@ -506,7 +657,6 @@ footer{
 </section>
 
 <!-- ABOUT -->
-
 <section id="about">
  <div class="about">
   <div class="about-image reveal">
@@ -539,7 +689,6 @@ footer{
 </section>
 
 <!-- SERVICES -->
-
 <section class="services" id="services">
  <div class="section-title reveal">
   <small>02 / WHAT WE CREATE</small>
@@ -581,67 +730,152 @@ footer{
 </section>
 
 <!-- PORTFOLIO -->
-
 <section id="portfolio">
  <div class="section-title reveal">
   <small>03 / SELECTED WORK</small>
   <h2>Visuals That Speak.</h2>
-  <p>Sample visual concepts for our creative portfolio. Replace these with actual client projects when available.</p>
+  <p>Nature color grades, dynamic car edits, neon bike shots and fast-cut visual effects.</p>
  </div>
 
  <div class="portfolio-grid">
-  <div class="project reveal">
-   <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1100&q=85" alt="Video editor workstation">
-   <div class="play">▶</div>
-   <div class="project-info"><small>01 / EDITING</small><h3>Creative Video Editing</h3></div>
-  </div>
-  <div class="project reveal delay1">
-   <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85" alt="Film production">
-   <div class="play">▶</div>
-   <div class="project-info"><small>02 / PRODUCTION</small><h3>Visual Storytelling</h3></div>
-  </div>
-  <div class="project reveal">
-   <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1100&q=85" alt="Creative recording studio">
-   <div class="play">▶</div>
-   <div class="project-info"><small>03 / CREATIVE</small><h3>Studio Production</h3></div>
-  </div>
-  <div class="project reveal delay1">
-   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Cinematic landscape">
-   <div class="play">▶</div>
-   <div class="project-info"><small>04 / CINEMATIC</small><h3>Cinematic Visuals</h3></div>
-  </div>
+  <article class="project project--nature reveal">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/active_storage/video_items/100415/1724198576/100415-video-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>01 / NATURE COLOR GRADE</small><h3>Mist over the Mountains</h3></div>
+  </article>
+  <article class="project project--nature reveal delay1">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/videos/2213/2213-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/videos/2213/2213-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>02 / FOREST MOOD EDIT</small><h3>Forest Flow</h3></div>
+  </article>
+  <article class="project project--car reveal">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/videos/52427/52427-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/videos/52427/52427-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>03 / 3D-STYLE CAR EDIT</small><h3>Dawn Drive</h3></div>
+  </article>
+  <article class="project project--car reveal delay1">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/videos/74/74-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/videos/74/74-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>04 / SPORTS CAR CUT</small><h3>Redline Motion</h3></div>
+  </article>
+  <article class="project project--bike reveal">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/active_storage/video_items/99864/1717182517/99864-video-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/active_storage/video_items/99864/1717182517/99864-video-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>05 / NEON BIKE EDIT</small><h3>Midnight Rider</h3></div>
+  </article>
+  <article class="project project--bike reveal delay1">
+   <video class="project-preview" muted playsinline preload="none" data-loop-seconds="4"
+    poster="https://assets.mixkit.co/videos/39930/39930-thumb-720-0.jpg" aria-hidden="true">
+    <source src="https://assets.mixkit.co/videos/39930/39930-360.mp4" type="video/mp4">
+   </video>
+   <div class="project-info"><small>06 / ADVENTURE RIDE</small><h3>Open Road</h3></div>
+  </article>
  </div>
+ <p class="portfolio-note">Muted 4-second auto-loop previews use free Mixkit stock footage as demo edits.</p>
 </section>
 
 <!-- VIDEO SHOWCASE -->
-
-<section class="video-section">
- <div class="section-title reveal">
-  <small>04 / VIDEO SHOWCASE</small>
-  <h2>Motion in Every Frame.</h2>
-  <p>Video preview section with looping sample footage.</p>
- </div>
-
- <div class="video-grid">
-  <div class="video-card reveal">
-   <video controls muted loop playsinline poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
-    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
-   </video>
-   <h3>Creative Motion Preview</h3>
-   <p>Sample video preview – replace with your editing projects.</p>
+<section class="video-section" id="showreel">
+  <div class="section-title reveal">
+    <small>04 / FX STUDIO SHOWREEL</small>
+    <h2>Experience the <span class="purple-text">Visuals.</span></h2>
+    <p>Explore our creative video showcase and cinematic editing collection.</p>
   </div>
-  <div class="video-card reveal delay1">
-   <video controls muted loop playsinline poster="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=900">
-    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-   </video>
-   <h3>Video Production Preview</h3>
-   <p>Sample footage – add your own promotional videos here.</p>
+
+  <div class="video-grid">
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/My_S5-doOAQ"
+          title="FX Studio Showcase 01"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="video-watch-link" href="https://www.youtube.com/watch?v=My_S5-doOAQ" target="_blank" rel="noopener">If the player doesn't load, watch on YouTube ↗</a>
+      <div class="video-details">
+        <small>01 / CINEMATIC EDITING</small>
+        <h3>Cinematic Showcase</h3>
+        <p>Creative visuals and professional editing.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal delay1">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/0Cd8zerp5ok"
+          title="FX Studio Showcase 02"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="video-watch-link" href="https://www.youtube.com/watch?v=0Cd8zerp5ok" target="_blank" rel="noopener">If the player doesn't load, watch on YouTube ↗</a>
+      <div class="video-details">
+        <small>02 / CREATIVE EDITING</small>
+        <h3>Creative Visuals</h3>
+        <p>Professional visual storytelling.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/E3jNzgqSKio"
+          title="FX Studio Showcase 03"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="video-watch-link" href="https://www.youtube.com/watch?v=E3jNzgqSKio" target="_blank" rel="noopener">If the player doesn't load, watch on YouTube ↗</a>
+      <div class="video-details">
+        <small>03 / MOTION DESIGN</small>
+        <h3>Motion Graphics</h3>
+        <p>Creative motion and visual presentation.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal delay1">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/Tdn26RzBZoc"
+          title="FX Studio Showcase 04"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="video-watch-link" href="https://www.youtube.com/watch?v=Tdn26RzBZoc" target="_blank" rel="noopener">If the player doesn't load, watch on YouTube ↗</a>
+      <div class="video-details">
+        <small>04 / VISUAL EFFECTS</small>
+        <h3>Visual Effects</h3>
+        <p>Creative editing and cinematic presentation.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/I-UmaZY3yHo"
+          title="FX Studio Showcase 05"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <a class="video-watch-link" href="https://www.youtube.com/watch?v=I-UmaZY3yHo" target="_blank" rel="noopener">If the player doesn't load, watch on YouTube ↗</a>
+      <div class="video-details">
+        <small>05 / FINAL SHOWREEL</small>
+        <h3>Creative Masterpiece</h3>
+        <p>Explore another creative video showcase.</p>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
 <!-- PROCESS -->
-
 <section>
  <div class="section-title reveal">
   <small>05 / OUR WORKFLOW</small>
@@ -656,7 +890,6 @@ footer{
 </section>
 
 <!-- TESTIMONIAL -->
-
 <section>
  <div class="testimonial reveal">
   <div class="section-title"><small>06 / STUDIO PHILOSOPHY</small></div>
@@ -669,7 +902,6 @@ footer{
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact">
  <div class="contact-box reveal">
   <div>
@@ -679,15 +911,15 @@ footer{
    </div>
    <p>Have a creative idea? Let's turn your next project into a visual story.</p>
    <div class="socials">
-    <a href="https://instagram.com/" target="_blank">◎ Instagram ↗</a>
-    <a href="https://youtube.com/" target="_blank">▶ YouTube ↗</a>
-    <a href="https://t.me/" target="_blank">➤ Telegram ↗</a>
+    <a href="https://www.instagram.com/fxstudiotamil?igsh=ZGlvYXlhZXcyaW4z" target="_blank" rel="noopener">◎ Instagram ↗</a>
+    <a href="https://www.youtube.com/@FxStudioTamil/featured" target="_blank" rel="noopener">▶ YouTube ↗</a>
+    <a href="https://t.me/Fxstudiotamil" target="_blank" rel="noopener">➤ Telegram ↗</a>
    </div>
   </div>
   <div class="contact-info">
-   <a href="tel:+919876543210">☎ +91 98765 43210</a>
-   <a href="mailto:hello@fxstudio.example">✉ hello@fxstudio.example</a>
-   <a class="btn" href="https://wa.me/919876543210" target="_blank">Contact Our Studio ↗</a>
+   <a href="tel:+916374201321">☎ +91 63742 01321</a>
+   <a href="https://wa.me/916374201321?text=Hello%20FX%20Studio%2C%20I%27m%20interested%20in%20your%20video%20editing%20services." target="_blank" rel="noopener">WhatsApp Direct Chat ↗</a>
+   <a class="btn" href="https://wa.me/916374201321?text=Hello%20FX%20Studio%2C%20I%27m%20interested%20in%20your%20video%20editing%20services." target="_blank" rel="noopener">Contact Our Studio ↗</a>
   </div>
  </div>
 </section>
@@ -727,6 +959,41 @@ const observer=new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
+// PORTFOLIO CLIP PLAYBACK
+const portfolioPreviews=Array.from(document.querySelectorAll('.project-preview'));
+const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const playPortfolioPreview=video=>{
+ if(document.hidden||prefersReducedMotion.matches)return;
+ if(video.readyState===0)video.load();
+ const playback=video.play();
+ if(playback){
+  playback.catch(error=>{
+   if(error.name!=='AbortError')console.warn('Portfolio preview could not play:',video.currentSrc,error);
+  });
+ }
+};
+const portfolioPreviewObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)playPortfolioPreview(entry.target);
+  else entry.target.pause();
+ });
+},{threshold:.2});
+portfolioPreviews.forEach(video=>{
+ video.addEventListener('timeupdate',()=>{
+  const loopSeconds=Number(video.dataset.loopSeconds);
+  if(loopSeconds>0&&video.currentTime>=loopSeconds)video.currentTime=0;
+ });
+ video.addEventListener('error',()=>console.warn('Portfolio preview could not load:',video.currentSrc));
+ portfolioPreviewObserver.observe(video);
+});
+document.addEventListener('visibilitychange',()=>{
+ portfolioPreviews.forEach(video=>{
+  const bounds=video.getBoundingClientRect();
+  if(!document.hidden&&bounds.top<innerHeight&&bounds.bottom>0)playPortfolioPreview(video);
+  else video.pause();
+ });
+});
+
 // MOUSE 3D TILT
 const editor=document.getElementById('editor');
 document.addEventListener('pointermove',e=>{
@@ -757,9 +1024,9 @@ for(let i=0;i<24;i++){
  particleArea.appendChild(p);
 }
 
-// VIDEO AUTOPLAY SAFETY
-document.querySelectorAll('video').forEach(v=>{
- v.addEventListener('error',()=>console.log('Video could not load'));
+// HERO PREVIEW ERROR
+document.querySelectorAll('.editor-preview video').forEach(v=>{
+ v.addEventListener('error',()=>console.warn('Hero preview video could not load:',v.currentSrc));
 });
 </script>
 </body>
