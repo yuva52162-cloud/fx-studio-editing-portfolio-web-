@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX STUDIO | Creative Video Editing</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#0b0515;
+ --panel:#190d29;
+ --purple:#922eff;
+ --violet:#c27aff;
+ --pink:#edb4ff;
+ --white:#fff;
+ --muted:#b8a8c9;
+ --line:#ffffff20;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+#progress{
+ position:fixed;top:0;left:0;width:0;height:3px;
+ background:linear-gradient(90deg,#8124ed,#e9a5ff);
+ z-index:9999;
+}
+#particles{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:-1;overflow:hidden;
+}
+.particle{
+ position:absolute;width:4px;height:4px;border-radius:50%;
+ background:#c27aff;box-shadow:0 0 15px #c27aff;
+ animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+ from{transform:translateY(110vh) scale(.5);opacity:0}
+ 15%{opacity:.8}
+ to{transform:translateY(-10vh) scale(1.5);opacity:0}
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 10% 15%,#45147755,transparent 35%),
+ radial-gradient(circle at 90% 55%,#651a9250,transparent 35%),
+ #0b0515;
+}
+nav{
+ position:fixed;top:0;width:100%;height:78px;
+ padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;z-index:1000;
+ background:#0b0515d9;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.logo{
+ font:800 25px 'Space Grotesk';letter-spacing:-1px;
+}
+.logo span{color:var(--violet)}
+.logo small{
+ display:block;font:600 9px 'DM Sans';
+ letter-spacing:4px;color:#bda9ce;
+}
+.nav-links{display:flex;gap:28px;font-size:13px;color:#d7c9e4}
+.nav-links a:hover{color:var(--violet)}
+.nav-btn,.btn{
+ display:inline-block;padding:13px 22px;border-radius:40px;
+ background:linear-gradient(110deg,#7621ca,#b84cff);
+ font-size:13px;font-weight:700;
+ border:1px solid #d7a2ff55;transition:.3s;
+}
+.nav-btn:hover,.btn:hover{
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px #962cff66;
+}
+.menu{display:none;background:none;color:white;border:0;font-size:26px}
+
+/* HERO */
+
+.hero{
+ min-height:100vh;padding:145px 7% 80px;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:40px;
+}
+.eyebrow{
+ display:inline-block;border:1px solid #b66aff66;
+ background:#8e2bca20;color:#e0baff;
+ padding:10px 16px;border-radius:30px;
+ font-size:11px;letter-spacing:2px;
+}
+.eyebrow i{
+ display:inline-block;width:7px;height:7px;
+ background:#d59bff;border-radius:50%;
+ margin-right:8px;box-shadow:0 0 10px #d59bff;
+}
+.hero h1{
+ font:700 clamp(48px,7vw,88px)/.97 'Space Grotesk';
+ letter-spacing:-4px;margin:28px 0;
+}
+.hero h1 span{
+ display:block;color:transparent;
+ -webkit-text-stroke:1.5px #d29aff;
+}
+.hero h1 strong{
+ display:block;
+ background:linear-gradient(100deg,#fff,#d5a0ff,#9b36ec);
+ color:transparent;background-clip:text;
+}
+.hero p{
+ max-width:510px;color:var(--muted);
+ font-size:15px;line-height:1.9;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn-outline{
+ padding:13px 22px;border:1px solid #ffffff44;
+ border-radius:40px;font-size:13px;transition:.3s;
+}
+.btn-outline:hover{border-color:var(--violet);color:var(--violet)}
+.hero-stats{
+ display:flex;gap:30px;margin-top:45px;
+}
+.stat b{font:700 19px 'Space Grotesk';display:block}
+.stat small{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+/* 3D EDITOR */
+
+.hero-visual{
+ min-height:480px;display:grid;place-items:center;
+ position:relative;perspective:1100px;
+}
+.orbit{
+ position:absolute;width:420px;height:420px;
+ border:1px solid #b65bff55;border-radius:50%;
+ transform:rotateX(67deg);
+ animation:orbit 18s linear infinite;
+}
+@keyframes orbit{
+ to{transform:rotateX(67deg) rotateZ(360deg)}
+}
+.editor{
+ width:min(100%,475px);position:relative;
+ background:linear-gradient(145deg,#30184a,#130b20);
+ border:1px solid #c88aff66;border-radius:20px;
+ overflow:hidden;box-shadow:0 35px 100px #000b;
+ transform-style:preserve-3d;
+ animation:editorFloat 6s ease-in-out infinite;
+ transition:transform .15s;
+}
+@keyframes editorFloat{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -18px}
+}
+.editor-top{
+ height:38px;background:#ffffff0c;
+ display:flex;align-items:center;padding:0 14px;gap:7px;
+ border-bottom:1px solid var(--line);
+}
+.editor-top i{width:8px;height:8px;border-radius:50%;background:#bd75ff}
+.editor-top i:first-child{background:#f58bba}
+.editor-top i:nth-child(2){background:#ffc27a}
+.editor-top span{margin-left:auto;font-size:9px;color:#c7b4d8}
+.editor-preview{
+ height:225px;margin:13px;border-radius:12px;
+ overflow:hidden;position:relative;
+}
+.editor-preview video{
+ width:100%;height:100%;object-fit:cover;
+}
+.preview-caption{
+ position:absolute;bottom:17px;left:17px;
+ font:700 22px 'Space Grotesk';
+ text-shadow:0 2px 12px black;
+}
+.timeline{padding:0 17px 18px}
+.timeline-label{font-size:8px;color:#b5a1ca;margin-bottom:6px}
+.track{height:12px;margin:6px 0;border-radius:3px;
+ background:linear-gradient(90deg,#7621ca,#d17cff,#8a32cc)}
+.track:nth-child(2){width:75%;background:linear-gradient(90deg,#3178ca,#6fbcff)}
+.track:nth-child(3){width:90%;background:linear-gradient(90deg,#a348c9,#e1a0ff)}
+.float-tag{
+ position:absolute;padding:15px;background:#211034eF;
+ border:1px solid #d8a4ff55;border-radius:13px;
+ font-size:11px;backdrop-filter:blur(15px);
+ box-shadow:0 15px 35px #0008;
+ animation:tagFloat 5s ease-in-out infinite;
+}
+.float-tag b{display:block;color:#e1aaff;font-size:15px;margin-bottom:3px}
+.tag-one{top:30px;right:-8px}
+.tag-two{bottom:35px;left:-8px;animation-delay:-2s}
+@keyframes tagFloat{50%{translate:0 -14px}}
+
+/* SECTIONS */
+
+section{padding:100px 7%}
+.section-title{margin-bottom:42px}
+.section-title small{
+ color:var(--violet);font-weight:800;letter-spacing:3px;
+ font-size:11px;
+}
+.section-title h2{
+ font:700 clamp(34px,5vw,58px) 'Space Grotesk';
+ margin-top:12px;letter-spacing:-2px;
+}
+.section-title p{
+ max-width:580px;color:var(--muted);
+ line-height:1.8;margin-top:15px;font-size:14px;
+}
+.purple-text{color:var(--violet)}
+
+/* ABOUT */
+
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:50px;
+}
+.about-image{
+ position:relative;height:380px;border-radius:22px;
+ overflow:hidden;border:1px solid #bd75ff55;
+}
+.about-image img{width:100%;height:100%;object-fit:cover;transition:1s}
+.about-image:hover img{transform:scale(1.08)}
+.image-label{
+ position:absolute;bottom:20px;left:20px;
+ background:#140a21dd;padding:12px 17px;
+ border:1px solid #ffffff33;border-radius:10px;
+ font-size:11px;letter-spacing:2px;
+}
+.about-content p{
+ color:var(--muted);line-height:1.9;margin:20px 0;
+}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.point{
+ padding:16px;border:1px solid var(--line);
+ background:#ffffff06;border-radius:12px;
+}
+.point b{display:block;font-size:14px}
+.point small{color:var(--muted);font-size:11px}
+
+/* SERVICES */
+
+.services{
+ background:linear-gradient(180deg,#160b25,#10081b,#160b25);
+}
+.service-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.service{
+ padding:27px;border:1px solid #ffffff17;
+ background:linear-gradient(145deg,#27143b,#120a1e);
+ border-radius:18px;min-height:205px;
+ transition:.4s;position:relative;overflow:hidden;
+}
+.service:before{
+ content:"";position:absolute;width:130px;height:130px;
+ background:#9c39e8;filter:blur(75px);opacity:0;
+ right:-30px;top:-30px;transition:.4s;
+}
+.service:hover{transform:translateY(-9px);border-color:#bd75ff}
+.service:hover:before{opacity:.5}
+.service-icon{
+ font-size:27px;color:#d6a0ff;margin-bottom:20px;
+}
+.service h3{font:600 18px 'Space Grotesk';margin-bottom:10px}
+.service p{color:var(--muted);font-size:12px;line-height:1.8}
+
+/* PORTFOLIO */
+
+.portfolio-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.project{
+ position:relative;height:290px;border-radius:18px;
+ overflow:hidden;border:1px solid #ffffff25;
+ background:#1b1028;
+}
+.project img{
+ width:100%;height:100%;object-fit:cover;
+ transition:.7s;
+}
+.project:hover img{transform:scale(1.09)}
+.project:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent,#0b0515eF);
+}
+.project-info{
+ position:absolute;bottom:20px;left:22px;z-index:2;
+}
+.project-info small{color:#ddaaff;letter-spacing:2px;font-size:10px}
+.project-info h3{font:600 22px 'Space Grotesk';margin-top:5px}
+.play{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);z-index:3;
+ width:54px;height:54px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#a63df0cc;border:1px solid white;
+ transition:.3s;
+}
+.project:hover .play{transform:translate(-50%,-50%) scale(1.18)}
+
+/* VIDEO SHOWCASE */
+
+.video-section{
+ background:linear-gradient(180deg,#10081b,#1b0d2a);
+}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-card{
+ background:#1b1028;border:1px solid #ffffff22;
+ border-radius:17px;overflow:hidden;
+}
+.video-card video{
+ display:block;width:100%;height:235px;object-fit:cover;
+ background:#090510;
+}
+.video-card h3{padding:17px 18px 5px;font:600 17px 'Space Grotesk'}
+.video-card p{padding:0 18px 18px;color:var(--muted);font-size:12px}
+
+/* PROCESS */
+
+.process{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.step{
+ padding:22px;border-top:2px solid #a94aff;
+ background:#1b1029;border-radius:0 0 14px 14px;
+}
+.step b{font:700 25px 'Space Grotesk';color:#d39aff}
+.step h3{margin:17px 0 9px}
+.step p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* TESTIMONIAL */
+
+.testimonial{
+ padding:35px;border:1px solid #b16bdf55;
+ border-radius:20px;background:linear-gradient(120deg,#27133d,#160b23);
+}
+.testimonial blockquote{
+ font:500 clamp(20px,3vw,31px)/1.5 'Space Grotesk';
+}
+.testimonial small{display:block;margin-top:20px;color:var(--violet)}
+
+/* CONTACT */
+
+.contact-box{
+ padding:50px;border-radius:24px;
+ border:1px solid #c27aff66;
+ background:
+ radial-gradient(circle at 85% 20%,#7624a855,transparent 35%),
+ linear-gradient(120deg,#251239,#130b20);
+ display:grid;grid-template-columns:1fr auto;gap:30px;
+ align-items:center;
+}
+.contact-box h2{font:700 clamp(32px,5vw,55px) 'Space Grotesk'}
+.contact-box p{color:var(--muted);line-height:1.8;margin:15px 0}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.socials a{
+ padding:11px 16px;border:1px solid #ffffff44;
+ border-radius:30px;font-size:12px;transition:.3s;
+}
+.socials a:hover{background:#8d2bd0;transform:translateY(-4px)}
+.contact-info{display:grid;gap:12px;min-width:190px}
+.contact-info a{
+ padding:14px;background:#ffffff0c;
+ border:1px solid #ffffff30;border-radius:10px;
+ text-align:center;font-size:13px;
+}
+footer{
+ display:flex;justify-content:space-between;
+ padding:28px 7%;border-top:1px solid var(--line);
+ color:#a99ab8;font-size:11px;
+}
+
+/* REVEAL */
+
+.reveal{
+ opacity:0;transform:translateY(40px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+.delay1{transition-delay:.1s}
+.delay2{transition-delay:.2s}
+.delay3{transition-delay:.3s}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+ .hero,.about{grid-template-columns:1fr}
+ .service-grid{grid-template-columns:1fr 1fr}
+ .process{grid-template-columns:1fr 1fr}
+ .hero-visual{min-height:440px}
+}
+@media(max-width:600px){
+ nav{padding:0 5%;height:70px}
+ .menu{display:block}
+ .nav-btn{display:none}
+ .nav-links{
+  display:none;position:absolute;top:70px;left:0;
+  width:100%;padding:25px;background:#10081c;
+  flex-direction:column;
+ }
+ .nav-links.open{display:flex}
+ .hero{padding:120px 6% 60px}
+ .hero h1{font-size:53px;letter-spacing:-3px}
+ .hero-visual{min-height:380px}
+ .orbit{width:300px;height:300px}
+ .editor{width:96%}
+ .editor-preview{height:170px}
+ .tag-one{right:0}
+ .tag-two{left:0}
+ section{padding:72px 6%}
+ .about{gap:30px}
+ .about-image{height:260px}
+ .service-grid,.portfolio-grid,.video-grid{grid-template-columns:1fr}
+ .project{height:235px}
+ .process{grid-template-columns:1fr 1fr}
+ .contact-box{padding:27px;grid-template-columns:1fr}
+ .contact-info{grid-template-columns:1fr 1fr}
+ .contact-info .btn{grid-column:1/-1}
+ footer{padding:25px 6%;flex-direction:column;gap:12px}
+ .hero-stats{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;transition:none!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<div id="particles"></div>
+
+<nav>
+ <a href="#home" class="logo">FX <span>STUDIO</span>
+  <small>EDIT · CREATE · INSPIRE</small>
+ </a>
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <a class="nav-btn" href="#contact">Let's Talk ↗</a>
+ <button class="menu" id="menu">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+ <div class="reveal">
+  <div class="eyebrow"><i></i> CREATIVE VIDEO EDITING STUDIO</div>
+  <h1>
+   <span>PROFESSIONAL</span>
+   <strong>VIDEO</strong>
+   <strong>EDITING.</strong>
+  </h1>
+  <p>
+   Turning creative ideas into powerful visual stories.
+   We create cinematic edits, brand films, promotional
+   videos and motion graphics that make every frame count.
+  </p>
+  <div class="actions">
+   <a class="btn" href="#portfolio">Explore Our Work ↗</a>
+   <a class="btn-outline" href="#services">Our Services ↓</a>
+  </div>
+  <div class="hero-stats">
+   <div class="stat"><b>CREATIVE</b><small>VISUAL STORIES</small></div>
+   <div class="stat"><b>CINEMATIC</b><small>VIDEO EDITING</small></div>
+   <div class="stat"><b>PRECISE</b><small>EVERY FRAME</small></div>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <div class="orbit"></div>
+  <div class="editor" id="editor">
+   <div class="editor-top">
+    <i></i><i></i><i></i>
+    <span>FX STUDIO / EDITOR</span>
+   </div>
+   <div class="editor-preview">
+    <video autoplay muted loop playsinline
+     poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
+     <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+    </video>
+    <div class="preview-caption">CREATE THE MOMENT.</div>
+   </div>
+   <div class="timeline">
+    <div class="timeline-label">VIDEO TIMELINE / AUDIO / EFFECTS</div>
+    <div class="track"></div>
+    <div class="track"></div>
+    <div class="track"></div>
+   </div>
+  </div>
+  <div class="float-tag tag-one"><b>✦ MOTION GRAPHICS</b>Creative Visual Effects</div>
+  <div class="float-tag tag-two"><b>▶ VIDEO EDITING</b>Frame by Frame</div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+ <div class="about">
+  <div class="about-image reveal">
+   <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85" alt="Professional creative studio">
+   <div class="image-label">FX STUDIO / CREATIVE SPACE</div>
+  </div>
+  <div class="reveal">
+   <div class="section-title">
+    <small>01 / ABOUT OUR STUDIO</small>
+    <h2>Ideas deserve<br><span class="purple-text">a visual story.</span></h2>
+   </div>
+   <p style="color:var(--muted);line-height:1.9">
+    FX STUDIO is a professional creative video editing
+    studio focused on cinematic storytelling, modern
+    visual design and professional content creation.
+   </p>
+   <p style="color:var(--muted);line-height:1.9;margin-top:15px">
+    From promotional videos to social media reels,
+    we transform ordinary footage into engaging
+    visual experiences.
+   </p>
+   <div class="about-points">
+    <div class="point"><b>Creative Vision</b><small>Ideas into visuals</small></div>
+    <div class="point"><b>Professional Editing</b><small>Details in every frame</small></div>
+    <div class="point"><b>Motion Design</b><small>Visual storytelling</small></div>
+    <div class="point"><b>Modern Effects</b><small>Creative presentation</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+ <div class="section-title reveal">
+  <small>02 / WHAT WE CREATE</small>
+  <h2>Our Creative Services.</h2>
+  <p>Professional editing solutions for brands, businesses and creators.</p>
+ </div>
+ <div class="service-grid">
+  <div class="service reveal">
+   <div class="service-icon">◈</div>
+   <h3>Brand Promotional Videos</h3>
+   <p>Creative brand stories, cinematic promotions and professional advertising edits.</p>
+  </div>
+  <div class="service reveal delay1">
+   <div class="service-icon">⬡</div>
+   <h3>Product Showcase Videos</h3>
+   <p>Beautiful product presentations with engaging transitions and effects.</p>
+  </div>
+  <div class="service reveal delay2">
+   <div class="service-icon">▣</div>
+   <h3>Business Profile Videos</h3>
+   <p>Professional company introductions and business storytelling videos.</p>
+  </div>
+  <div class="service reveal">
+   <div class="service-icon">▶</div>
+   <h3>YouTube Video Editing</h3>
+   <p>Long-form videos, cinematic intros, titles and engaging transitions.</p>
+  </div>
+  <div class="service reveal delay1">
+   <div class="service-icon">◎</div>
+   <h3>Instagram Reels & Shorts</h3>
+   <p>Dynamic social media videos with creative pacing and visual effects.</p>
+  </div>
+  <div class="service reveal delay2">
+   <div class="service-icon">✦</div>
+   <h3>Motion Graphics & VFX</h3>
+   <p>Animated titles, motion design, visual effects and creative transitions.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+ <div class="section-title reveal">
+  <small>03 / SELECTED WORK</small>
+  <h2>Visuals That Speak.</h2>
+  <p>Sample visual concepts for our creative portfolio. Replace these with actual client projects when available.</p>
+ </div>
+
+ <div class="portfolio-grid">
+  <div class="project reveal">
+   <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1100&q=85" alt="Video editor workstation">
+   <div class="play">▶</div>
+   <div class="project-info"><small>01 / EDITING</small><h3>Creative Video Editing</h3></div>
+  </div>
+  <div class="project reveal delay1">
+   <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85" alt="Film production">
+   <div class="play">▶</div>
+   <div class="project-info"><small>02 / PRODUCTION</small><h3>Visual Storytelling</h3></div>
+  </div>
+  <div class="project reveal">
+   <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1100&q=85" alt="Creative recording studio">
+   <div class="play">▶</div>
+   <div class="project-info"><small>03 / CREATIVE</small><h3>Studio Production</h3></div>
+  </div>
+  <div class="project reveal delay1">
+   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Cinematic landscape">
+   <div class="play">▶</div>
+   <div class="project-info"><small>04 / CINEMATIC</small><h3>Cinematic Visuals</h3></div>
+  </div>
+ </div>
+</section>
+
+<!-- VIDEO SHOWCASE -->
+
+<section class="video-section">
+ <div class="section-title reveal">
+  <small>04 / VIDEO SHOWCASE</small>
+  <h2>Motion in Every Frame.</h2>
+  <p>Video preview section with looping sample footage.</p>
+ </div>
+
+ <div class="video-grid">
+  <div class="video-card reveal">
+   <video controls muted loop playsinline poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+   </video>
+   <h3>Creative Motion Preview</h3>
+   <p>Sample video preview – replace with your editing projects.</p>
+  </div>
+  <div class="video-card reveal delay1">
+   <video controls muted loop playsinline poster="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=900">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+   </video>
+   <h3>Video Production Preview</h3>
+   <p>Sample footage – add your own promotional videos here.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+
+<section>
+ <div class="section-title reveal">
+  <small>05 / OUR WORKFLOW</small>
+  <h2>From Idea to Impact.</h2>
+ </div>
+ <div class="process">
+  <div class="step reveal"><b>01</b><h3>Discover</h3><p>Understand the project, idea and creative requirements.</p></div>
+  <div class="step reveal delay1"><b>02</b><h3>Plan</h3><p>Prepare the concept, editing direction and visual style.</p></div>
+  <div class="step reveal delay2"><b>03</b><h3>Create</h3><p>Edit footage, add effects and bring the concept to life.</p></div>
+  <div class="step reveal delay3"><b>04</b><h3>Deliver</h3><p>Prepare the final video for its intended platform.</p></div>
+ </div>
+</section>
+
+<!-- TESTIMONIAL -->
+
+<section>
+ <div class="testimonial reveal">
+  <div class="section-title"><small>06 / STUDIO PHILOSOPHY</small></div>
+  <blockquote>
+   "Great editing is not just about cutting clips.
+   It's about creating an experience that people remember."
+  </blockquote>
+  <small>— FX STUDIO CREATIVE TEAM</small>
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+ <div class="contact-box reveal">
+  <div>
+   <div class="section-title">
+    <small>07 / LET'S WORK TOGETHER</small>
+    <h2>LET'S CREATE<br>SOMETHING <span class="purple-text">AMAZING!</span></h2>
+   </div>
+   <p>Have a creative idea? Let's turn your next project into a visual story.</p>
+   <div class="socials">
+    <a href="https://instagram.com/" target="_blank">◎ Instagram ↗</a>
+    <a href="https://youtube.com/" target="_blank">▶ YouTube ↗</a>
+    <a href="https://t.me/" target="_blank">➤ Telegram ↗</a>
+   </div>
+  </div>
+  <div class="contact-info">
+   <a href="tel:+919876543210">☎ +91 98765 43210</a>
+   <a href="mailto:hello@fxstudio.example">✉ hello@fxstudio.example</a>
+   <a class="btn" href="https://wa.me/919876543210" target="_blank">Contact Our Studio ↗</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <span>© <span id="year"></span> FX STUDIO. All Rights Reserved.</span>
+ <span>EDIT · CREATE · INSPIRE</span>
+</footer>
+
+<script>
+// YEAR
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById('progress').style.width=
+ (max>0?scrollY/max*100:0)+'%';
+});
+
+// MOBILE MENU
+document.getElementById('menu').onclick=()=>{
+ document.getElementById('navLinks').classList.toggle('open');
+};
+document.querySelectorAll('.nav-links a').forEach(a=>{
+ a.onclick=()=>document.getElementById('navLinks').classList.remove('open');
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// MOUSE 3D TILT
+const editor=document.getElementById('editor');
+document.addEventListener('pointermove',e=>{
+ if(innerWidth<850)return;
+ const r=editor.getBoundingClientRect();
+ if(e.clientX<r.left-80||e.clientX>r.right+80||
+    e.clientY<r.top-80||e.clientY>r.bottom+80)return;
+ const x=(e.clientX-r.left)/r.width-.5;
+ const y=(e.clientY-r.top)/r.height-.5;
+ editor.style.animation='none';
+ editor.style.transform=
+ `rotateY(${x*12}deg) rotateX(${-y*10}deg)`;
+});
+editor.addEventListener('pointerleave',()=>{
+ editor.style.transform='';
+ editor.style.animation='editorFloat 6s ease-in-out infinite';
+});
+
+// BACKGROUND PARTICLES
+const particleArea=document.getElementById('particles');
+for(let i=0;i<24;i++){
+ const p=document.createElement('div');
+ p.className='particle';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(8+Math.random()*15)+'s';
+ p.style.animationDelay=(-Math.random()*15)+'s';
+ p.style.opacity=Math.random();
+ particleArea.appendChild(p);
+}
+
+// VIDEO AUTOPLAY SAFETY
+document.querySelectorAll('video').forEach(v=>{
+ v.addEventListener('error',()=>console.log('Video could not load'));
+});
+</script>
+</body>
+</html>
